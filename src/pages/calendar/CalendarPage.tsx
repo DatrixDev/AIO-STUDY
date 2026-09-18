@@ -9,7 +9,8 @@ import {
   Plus,
   Search,
   X,
-} from "lucide-react";
+} from "../../assets/icons";
+import { useState } from "react";
 
 const filters = ["Tất cả", "Lịch học", "Deadline", "Thi cử", "Nhóm học"];
 
@@ -58,6 +59,16 @@ const deadlines = [
 ];
 
 export default function CalendarPage() {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedDate, setSelectedDate] = useState<number | null>(null);
+
+  const openModal = (day?: number) => {
+    setSelectedDate(day ?? null);
+    setIsModalOpen(true);
+  };
+
+  const closeModal = () => setIsModalOpen(false);
+
   return (
     <div className="min-h-screen bg-[#f2f6f3] px-6 py-5 text-[#1b2b24]">
       <div className="mx-auto max-w-[1310px]">
@@ -120,7 +131,10 @@ export default function CalendarPage() {
                 Hôm nay
               </button>
 
-              <button className="flex items-center gap-2 rounded-xl bg-[#1f7a4f] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_10px_18px_rgba(31,122,79,0.25)]">
+              <button
+                onClick={() => openModal()}
+                className="flex items-center gap-2 rounded-xl bg-[#1f7a4f] px-4 py-2.5 text-sm font-semibold text-white shadow-[0_10px_18px_rgba(31,122,79,0.25)]"
+              >
                 <Plus size={16} />
                 Thêm sự kiện
               </button>
@@ -159,9 +173,11 @@ export default function CalendarPage() {
                   const isToday = value === 17;
 
                   return (
-                    <div
+                    <button
                       key={value}
-                      className={`min-h-[118px] rounded-[14px] border border-[#edf1ee] bg-[#fdfefd] p-2 ${isToday ? "ring-2 ring-[#1f7a4f]/20" : ""}`}
+                      type="button"
+                      onClick={() => openModal(value)}
+                      className={`min-h-[118px] w-full rounded-[14px] border border-[#edf1ee] bg-[#fdfefd] p-2 text-left ${isToday ? "ring-2 ring-[#1f7a4f]/20" : ""}`}
                     >
                       <div className="mb-2 flex items-center justify-between">
                         <span className={`text-[12px] font-semibold ${isToday ? "text-[#1f7a4f]" : "text-[#2f3c38]"}`}>
@@ -188,7 +204,7 @@ export default function CalendarPage() {
                           </div>
                         ))}
                       </div>
-                    </div>
+                    </button>
                   );
                 })}
               </div>
@@ -247,17 +263,24 @@ export default function CalendarPage() {
         </div>
       </div>
 
-      <div className="fixed bottom-8 left-1/2 w-[560px] -translate-x-1/2 rounded-[18px] border border-[#dfeae5] bg-white p-4 shadow-[0_20px_50px_rgba(25,60,46,0.12)]">
-        <div className="mb-4 flex items-center justify-between">
-          <h3 className="text-[16px] font-extrabold text-[#1b2b24]">Thêm sự kiện</h3>
-          <button className="flex h-8 w-8 items-center justify-center rounded-full bg-[#f1f4f2] text-[#4d5f5a]">
-            <X size={16} />
-          </button>
-        </div>
+      {isModalOpen && (
+        <div className="fixed bottom-8 left-1/2 w-[560px] -translate-x-1/2 rounded-[18px] border border-[#dfeae5] bg-white p-4 shadow-[0_20px_50px_rgba(25,60,46,0.12)]">
+          <div className="mb-4 flex items-center justify-between">
+            <h3 className="text-[16px] font-extrabold text-[#1b2b24]">
+              {selectedDate ? `Thêm sự kiện • Ngày ${selectedDate}` : "Thêm sự kiện"}
+            </h3>
+            <button
+              type="button"
+              onClick={closeModal}
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-[#f1f4f2] text-[#4d5f5a]"
+            >
+              <X size={16} />
+            </button>
+          </div>
 
-        <div className="grid grid-cols-2 gap-4">
-          <div className="col-span-2">
-            <label className="mb-1 block text-[12px] font-semibold text-[#4d5f5a]">Tên sự kiện</label>
+          <div className="grid grid-cols-2 gap-4">
+            <div className="col-span-2">
+              <label className="mb-1 block text-[12px] font-semibold text-[#4d5f5a]">Tên sự kiện</label>
             <input defaultValue="Tiếng Nhật N4" className="w-full rounded-xl border border-[#dfeae5] bg-[#f8faf8] px-3 py-2 text-sm outline-none" />
           </div>
 
@@ -306,8 +329,9 @@ export default function CalendarPage() {
           <button className="rounded-xl bg-[#1f7a4f] px-5 py-2.5 text-sm font-bold text-white shadow-[0_10px_18px_rgba(31,122,79,0.25)]">
             Lưu sự kiện
           </button>
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

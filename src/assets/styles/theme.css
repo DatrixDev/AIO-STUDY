@@ -1,0 +1,50 @@
+@theme {
+  --color-brand: #1f7a4f;
+  --color-brand-dark: #0f5d3a;
+  --color-mint: #edf7ef;
+  --color-border: #dfeae5;
+  --color-text-main: #1b2b24;
+  --color-text-sub: #647a72;
+  --color-surface: #f3f7f4;
+  --color-surface-soft: #f5f6f4;
+}
+
+:root {
+  --brand: #1f7a4f;
+  --brand-dark: #0f5d3a;
+  --mint: #edf7ef;
+  --border: #dfeae5;
+  --text-main: #1b2b24;
+  --text-sub: #647a72;
+  --surface: #f3f7f4;
+  --surface-soft: #f5f6f4;
+  font-family: Inter, "Segoe UI", sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: var(--text-main);
+  background: var(--surface);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.text-text-main {
+  color: var(--text-main);
+}
+
+.text-text-sub {
+  color: var(--text-sub);
+}
+
+.bg-surface {
+  background: var(--surface);
+}
+
+.bg-surface-soft {
+  background: var(--surface-soft);
+}
+
+.border-default {
+  border-color: var(--border);
+}
