@@ -1,54 +1,107 @@
-import {
-  Bell,
-  BookOpen,
-  CalendarCheck2,
-  Check,
-  ChevronDown,
-  Circle,
-  Compass,
-  Gauge,
-  GraduationCap,
-  MoonStar,
-  Search,
-  Sparkles,
-  Target,
-  TimerReset,
-  Trophy,
-  Zap,
-} from "../../assets/icons";
-
-const summaryCards = [
-  { label: "Việc hôm nay", value: "5", note: "2 việc đã hoàn thành", tone: "bg-[#dfeee7] text-[#1a5d45]" },
-  { label: "Deadline sắp tới", value: "3", note: "Gần nhất: 20/09", tone: "bg-[#eef2ff] text-[#4e5fd8]" },
-  { label: "Thời gian tập trung", value: "2h 30m", note: "Đạt 20% so với tuần trước", tone: "bg-[#fef2ea] text-[#cf7a2d]" },
-  { label: "Chuỗi học tập", value: "7 ngày", note: "Cùng duy trì để đạt mục tiêu", tone: "bg-[#f5f1ff] text-[#7b5fe4]" },
-];
-
-const weekBars = [32, 40, 54, 34, 70, 48, 96];
-const chartDays = ["T2", "T3", "T4", "T5", "T6", "T7", "CN"];
-
-const subjectCards = [
-  { name: "Tiếng Nhật N4", percent: 78, color: "bg-[#1a5d45]" },
-  { name: "Lập trình mạng", percent: 64, color: "bg-[#4e7af6]" },
-  { name: "AI cơ bản", percent: 52, color: "bg-[#7b5fe4]" },
-];
-
-const quickActions = [
-  { label: "Tạo công việc", icon: Sparkles },
-  { label: "Bắt đầu Focus", icon: TimerReset },
-  { label: "Thêm lịch học", icon: CalendarCheck2 },
-  { label: "Tạo Quiz AI", icon: GraduationCap },
-];
-
-const activity = [
-  "Hoàn thành bài tập AI",
-  "Focus 25 phút • Tiếng Nhật",
-  "Đã tạo quiz zui chí chú",
-];
+import { useState } from "react";
+import { ChevronDown, Circle } from "../../assets/icons";
+import QuickActionCard from "../../components/dashboard/QuickActionCard";
+import StatCard from "../../components/dashboard/StatCard";
+import { useDashboardData } from "../../hooks/useDashboardData";
 
 export default function DashboardPage() {
+  const {
+    summaryCards,
+    weekBars,
+    chartDays,
+    subjectCards,
+    quickActions,
+    activity,
+    activityIcons,
+    headerActions,
+    searchPlaceholder,
+    welcome,
+    focusBreakdown,
+    searchIcon: Search,
+    todayBadge,
+    visibleTasks,
+    tasks,
+    completedTasks,
+    selectedQuickAction,
+    setSelectedQuickAction,
+    searchTerm,
+    setSearchTerm,
+    toggleTask,
+    addTask,
+    targetIcon: Target,
+    showAllTasks,
+    setShowAllTasks,
+    isNightMode,
+    setIsNightMode,
+    notificationCount,
+    setNotificationCount,
+    currentQuickActionText,
+  } = useDashboardData();
+
+  const [quickDraft, setQuickDraft] = useState("");
+  const [focusMinutes, setFocusMinutes] = useState(25);
+  const [selectedCalendarDay, setSelectedCalendarDay] = useState(17);
+  const [calendarMonthCursor, setCalendarMonthCursor] = useState(new Date(2026, 8, 1));
+  const [showAllCalendar, setShowAllCalendar] = useState(false);
+  const [isCalendarModalOpen, setIsCalendarModalOpen] = useState(false);
+  const [selectedCalendarEvent, setSelectedCalendarEvent] = useState<number>(0);
+
+  const calendarEvents: Record<string, { title: string; time: string; type: string; note: string; tone: string }[]> = {
+    "2026-9-17": [
+      { title: "Ôn ngữ pháp N4", time: "08:30", type: "Lịch học", note: "Học từ vựng + ngữ pháp cơ bản", tone: "bg-[#dff4e9] text-[#1f7a4f]" },
+      { title: "Focus 25 phút", time: "20:00", type: "Focus", note: "Làm bài luyện nghe tiếng Nhật", tone: "bg-[#dfeaff] text-[#3e66d8]" },
+    ],
+    "2026-9-18": [{ title: "Lập trình mạng", time: "19:00", type: "Deadline", note: "Nộp bài lab tuần 3", tone: "bg-[#ffe0e0] text-[#b33232]" }],
+    "2026-9-20": [
+      { title: "Bài tập AI", time: "18:00", type: "Bài tập", note: "Hoàn thiện task 2", tone: "bg-[#fff0cf] text-[#af6d00]" },
+      { title: "Ôn từ vựng", time: "21:00", type: "Lịch học", note: "Luyện từ vựng 30 từ mới", tone: "bg-[#dff4e9] text-[#1f7a4f]" },
+    ],
+    "2026-9-22": [{ title: "Quiz tiếng Nhật", time: "17:30", type: "Thi cử", note: "Câu hỏi theo chủ đề N4", tone: "bg-[#f3ebff] text-[#6a47d5]" }],
+    "2026-9-25": [{ title: "Học hội thoại", time: "08:00", type: "Lịch học", note: "Mở bài hội thoại 5 phút", tone: "bg-[#dff4e9] text-[#1f7a4f]" }],
+  };
+
+  const getEventKey = (day: number, month: number, year: number) => `${year}-${month + 1}-${day}`;
+
+  const currentEventKey = getEventKey(selectedCalendarDay, calendarMonthCursor.getMonth(), calendarMonthCursor.getFullYear());
+  const currentDayEvents = calendarEvents[currentEventKey] ?? [];
+  const activeCalendarEvent = currentDayEvents[selectedCalendarEvent] ?? currentDayEvents[0];
+
+  const monthLabel = new Intl.DateTimeFormat("vi-VN", { month: "long", year: "numeric" }).format(calendarMonthCursor);
+  const firstDayOfMonth = new Date(calendarMonthCursor.getFullYear(), calendarMonthCursor.getMonth(), 1);
+  const firstWeekdayIndex = (firstDayOfMonth.getDay() + 6) % 7;
+
+  const monthGridDays = Array.from({ length: 42 }, (_, index) => {
+    const dayNumber = index - firstWeekdayIndex + 1;
+    const actualDate = new Date(calendarMonthCursor.getFullYear(), calendarMonthCursor.getMonth(), dayNumber);
+    const inCurrentMonth = actualDate.getMonth() === calendarMonthCursor.getMonth();
+
+    return {
+      dayNumber: actualDate.getDate(),
+      inCurrentMonth,
+      date: actualDate,
+      key: getEventKey(actualDate.getDate(), actualDate.getMonth(), actualDate.getFullYear()),
+    };
+  });
+
+  const WelcomeIcon = welcome.icon;
+
+  const handleHeaderAction = (label: string) => {
+    if (label === "Đêm") {
+      setIsNightMode((value) => !value);
+      return;
+    }
+
+    if (label === "Thông báo") {
+      setNotificationCount((count) => (count > 0 ? count - 1 : 0));
+      setSelectedQuickAction("Tạo công việc");
+      return;
+    }
+
+    setSelectedQuickAction("Bắt đầu Focus");
+  };
+
   return (
-    <div className="min-h-screen bg-[#f5f5f3] p-4 text-[#1b2b24]">
+    <div className={`min-h-screen p-4 text-[#1b2b24] ${isNightMode ? "bg-[#18201d] text-white" : "bg-[#f5f5f3]"}`}>
       <div className="flex gap-5">
         <div className="min-w-0 flex-1">
           <header className="mb-4 flex items-center justify-between rounded-[18px] border border-[#e7ece8] bg-[#f8faf8] px-4 py-3 shadow-[0_1px_0_rgba(0,0,0,0.02)]">
@@ -56,18 +109,31 @@ export default function DashboardPage() {
               <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#7d8f8a]" size={16} />
               <input
                 type="text"
-                placeholder="Tìm kiếm học tập, công việc..."
+                value={searchTerm}
+                onChange={(event) => setSearchTerm(event.target.value)}
+                placeholder={searchPlaceholder}
                 className="w-full rounded-xl border border-[#e6ece7] bg-white py-2.5 pl-9 pr-3 text-[13px] placeholder:text-[#7d8f8a] focus:outline-none focus:ring-2 focus:ring-[#dfeee7]"
               />
             </div>
 
             <div className="ml-4 flex items-center gap-3">
-              {[Bell, MoonStar, Compass].map((Icon, index) => (
-                <button key={index} className="flex h-9 w-9 items-center justify-center rounded-full border border-[#e7ece8] bg-white text-[#4b5d57] hover:bg-[#edf7ef]">
+              {headerActions.map(({ icon: Icon, label }) => (
+                <button
+                  key={label}
+                  type="button"
+                  aria-label={label}
+                  onClick={() => handleHeaderAction(label)}
+                  className={`relative flex h-9 w-9 items-center justify-center rounded-full border bg-white text-[#4b5d57] hover:bg-[#edf7ef] ${isNightMode ? "border-[#2a3b38] bg-[#1d2a28] text-[#d8f7eb]" : "border-[#e7ece8]"}`}
+                >
                   <Icon size={16} />
+                  {label === "Thông báo" && notificationCount > 0 ? (
+                    <span className="absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#d75f58] px-1 text-[9px] font-bold text-white">
+                      {notificationCount}
+                    </span>
+                  ) : null}
                 </button>
               ))}
-              <button className="flex items-center gap-2 rounded-full border border-[#e7ece8] bg-white px-2 py-1.5 text-sm font-semibold text-[#233d35]">
+              <button className={`flex items-center gap-2 rounded-full border bg-white px-2 py-1.5 text-sm font-semibold text-[#233d35] ${isNightMode ? "border-[#2a3b38] bg-[#1d2a28] text-[#edfdf5]" : "border-[#e7ece8]"}`}>
                 <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#1a5d45] text-[11px] text-white">Đ</span>
                 Đạt
                 <ChevronDown size={14} className="text-[#687b74]" />
@@ -79,20 +145,20 @@ export default function DashboardPage() {
             <div className="flex items-center gap-4">
               <div className="flex h-[62px] w-[62px] items-center justify-center rounded-full border-4 border-white bg-[#dfeee7] text-[#1a5d45] shadow-[inset_0_0_0_1px_rgba(14,62,42,0.08)]">
                 <div className="flex h-[34px] w-[34px] items-center justify-center rounded-full bg-[#f0f5f2] text-[#1a5d45]">
-                  <BookOpen size={18} />
+                  <WelcomeIcon size={18} />
                 </div>
               </div>
 
               <div>
-                <h1 className="text-[20px] font-extrabold leading-none tracking-[-0.04em] text-[#1d2d29]">Chào buổi sáng, Đạt</h1>
-                <p className="mt-1 text-[13px] text-[#4d655d]">Hôm nay mình cần dành thời gian cho những việc quan trọng nhất.</p>
+                <h1 className="text-[20px] font-extrabold leading-none tracking-[-0.04em] text-[#1d2d29]">{welcome.title}</h1>
+                <p className="mt-1 text-[13px] text-[#4d655d]">{welcome.subtitle}</p>
               </div>
             </div>
 
             <div className="rounded-[18px] border border-[#d5e6da] bg-white/70 px-4 py-3 text-center shadow-sm backdrop-blur-sm">
-              <div className="text-[12px] font-medium uppercase tracking-[0.08em] text-[#677a73]">Thứ Tư</div>
-              <div className="mt-1 text-[34px] font-black leading-none text-[#1d2d29]">17</div>
-              <div className="mt-1 text-[11px] text-[#687a73]">tháng 9, 2026</div>
+              <div className="text-[12px] font-medium uppercase tracking-[0.08em] text-[#677a73]">{todayBadge.weekday}</div>
+              <div className="mt-1 text-[34px] font-black leading-none text-[#1d2d29]">{todayBadge.day}</div>
+              <div className="mt-1 text-[11px] text-[#687a73]">{todayBadge.month}</div>
               <div className="mt-2 flex items-center justify-center gap-1 text-[12px] text-[#4d655d]">
                 <Circle size={10} fill="currentColor" strokeWidth={0} />
                 28°C
@@ -101,19 +167,22 @@ export default function DashboardPage() {
           </div>
 
           <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
-            {summaryCards.map((card) => (
-              <div key={card.label} className={`rounded-[18px] border border-[#e6ece8] p-4 ${card.tone}`}>
-                <div className="mb-3 flex items-center justify-between">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/70 text-current shadow-sm">
-                    {card.label.includes("hôm") ? <Check size={16} /> : card.label.includes("Deadline") ? <Target size={16} /> : card.label.includes("Tập trung") ? <Gauge size={16} /> : <Trophy size={16} />}
-                  </div>
-                  <span className="rounded-full bg-white/60 px-2 py-1 text-[10px] font-bold text-current">+12%</span>
-                </div>
-                <div className="text-[26px] font-extrabold leading-none">{card.value}</div>
-                <div className="mt-2 text-[13px] font-semibold">{card.label}</div>
-                <div className="mt-1 text-[11px] opacity-80">{card.note}</div>
-              </div>
-            ))}
+            {summaryCards.map((card) => {
+              const Icon =
+                card.label.includes("hôm")
+                  ? Circle
+                  : card.label.includes("Deadline")
+                    ? Target
+                    : card.label.includes("Tập trung")
+                      ? Circle
+                      : Target;
+
+              return <StatCard key={card.label} {...card} icon={Icon} />;
+            })}
+          </div>
+
+          <div className={`mt-3 rounded-[16px] border px-3 py-2 text-[12px] ${isNightMode ? "border-[#2a3b38] bg-[#1d2a28] text-[#d7f5e8]" : "border-[#e6ece8] bg-[#f7faf8] text-[#4a6159]"}`}>
+            {currentQuickActionText}
           </div>
 
           <div className="mt-5 grid gap-4 xl:grid-cols-[1.5fr_1fr]">
@@ -153,11 +222,7 @@ export default function DashboardPage() {
                 </div>
 
                 <div className="space-y-3 text-[12px] text-[#4c655f]">
-                  {[
-                    { label: "Focus", value: "8h 20m", color: "bg-[#1a5d45]" },
-                    { label: "Nghỉ", value: "1h 10m", color: "bg-[#8ab3e9]" },
-                    { label: "Khác", value: "40m", color: "bg-[#f0c470]" },
-                  ].map((item) => (
+                  {focusBreakdown.map((item) => (
                     <div key={item.label} className="flex items-center gap-2">
                       <span className={`h-2.5 w-2.5 rounded-full ${item.color}`} />
                       <span className="font-medium">{item.label}</span>
@@ -177,14 +242,18 @@ export default function DashboardPage() {
             <div className="rounded-[22px] border border-[#e6ece8] bg-white p-4 shadow-[0_2px_0_rgba(0,0,0,0.02)]">
               <h2 className="text-[18px] font-extrabold text-[#1b2b24]">Hoạt động gần đây</h2>
               <div className="mt-4 space-y-3">
-                {activity.map((item, index) => (
-                  <div key={item} className="flex items-center gap-3 rounded-xl bg-[#f7faf8] p-3">
-                    <div className="flex h-5 w-5 items-center justify-center rounded-full bg-[#dfeee7] text-[#1a5d45]">
-                      {index === 0 ? <Check size={12} /> : index === 1 ? <Zap size={12} /> : <Sparkles size={12} />}
+                {activity.map((item, index) => {
+                  const ActivityIcon = activityIcons[index];
+
+                  return (
+                    <div key={item} className="flex items-center gap-3 rounded-xl bg-[#f7faf8] p-3">
+                      <div className="flex h-5 w-5 items-center justify-center rounded-full bg-[#dfeee7] text-[#1a5d45]">
+                        <ActivityIcon size={12} />
+                      </div>
+                      <span className="text-[13px] text-[#3d504a]">{item}</span>
                     </div>
-                    <span className="text-[13px] text-[#3d504a]">{item}</span>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
 
@@ -208,74 +277,364 @@ export default function DashboardPage() {
 
           <div className="mt-5 grid gap-3 md:grid-cols-4">
             {quickActions.map((action, index) => (
-              <div key={action.label} className={`rounded-[18px] border border-[#e6ece8] p-3 ${index % 2 === 0 ? "bg-[#dfeee7]" : index === 1 ? "bg-[#eaf3ff]" : index === 2 ? "bg-[#fdf3ea]" : "bg-[#f3f0ff]"}`}>
-                <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-white/80 text-[#1a5d45] shadow-sm">
-                  <action.icon size={18} />
-                </div>
-                <div className="text-[13px] font-semibold text-[#1d2d29]">{action.label}</div>
-              </div>
+              <QuickActionCard
+                key={action.label}
+                label={action.label}
+                icon={action.icon}
+                isActive={selectedQuickAction === action.label}
+                onClick={() => {
+                  setSelectedQuickAction(action.label);
+                  if (action.label === "Tạo công việc") {
+                    setQuickDraft("");
+                    setShowAllTasks(true);
+                  }
+                  if (action.label === "Bắt đầu Focus") {
+                    setFocusMinutes(25);
+                  }
+                }}
+                tone={index % 2 === 0 ? "bg-[#dfeee7]" : index === 1 ? "bg-[#eaf3ff]" : index === 2 ? "bg-[#fdf3ea]" : "bg-[#f3f0ff]"}
+              />
             ))}
           </div>
+
+          {selectedQuickAction ? (
+            <div className={`mt-4 rounded-[22px] border p-4 ${isNightMode ? "border-[#2a3b38] bg-[#1d2a28]" : "border-[#e7ece8] bg-white"}`}>
+              {selectedQuickAction === "Tạo công việc" ? (
+                <div>
+                  <div className={`mb-2 text-[13px] font-semibold ${isNightMode ? "text-[#d9efe4]" : "text-[#1a5d45]"}`}>
+                    Thêm công việc mới
+                  </div>
+                  <div className="flex gap-2">
+                    <input
+                      value={quickDraft}
+                      onChange={(event) => setQuickDraft(event.target.value)}
+                      placeholder="Nhập tên công việc..."
+                      className={`flex-1 rounded-xl border px-3 py-2.5 text-[13px] outline-none ${isNightMode ? "border-[#35514a] bg-[#1a2b27] text-white placeholder:text-[#9bb7af]" : "border-[#dfe9e4] bg-[#f7faf8] text-[#1f2d2a] placeholder:text-[#7d8f8a]"}`}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => {
+                        addTask(quickDraft);
+                        setQuickDraft("");
+                        setShowAllTasks(true);
+                      }}
+                      className="rounded-xl bg-[#1a5d45] px-4 py-2.5 text-[12px] font-semibold text-white"
+                    >
+                      Thêm
+                    </button>
+                  </div>
+                </div>
+              ) : null}
+
+              {selectedQuickAction === "Bắt đầu Focus" ? (
+                <div className="flex items-center justify-between gap-3">
+                  <div>
+                    <div className={`text-[13px] font-semibold ${isNightMode ? "text-[#d9efe4]" : "text-[#1a5d45]"}`}>
+                      Focus Mode đã sẵn sàng
+                    </div>
+                    <div className={`mt-1 text-[12px] ${isNightMode ? "text-[#dfeae8]" : "text-[#60776f]"}`}>
+                      {focusMinutes} phút học tập liên tục
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setFocusMinutes((value) => (value === 25 ? 50 : 25))}
+                    className="rounded-xl bg-[#1a5d45] px-4 py-2 text-[12px] font-semibold text-white"
+                  >
+                    {focusMinutes === 25 ? "Bắt đầu 25p" : "Bắt đầu 50p"}
+                  </button>
+                </div>
+              ) : null}
+
+              {selectedQuickAction === "Thêm lịch học" ? (
+                <div>
+                  <div className={`mb-2 text-[13px] font-semibold ${isNightMode ? "text-[#d9efe4]" : "text-[#1a5d45]"}`}>
+                    Lịch học đã được tạo
+                  </div>
+                  <div className={`rounded-xl px-3 py-2 text-[12px] ${isNightMode ? "bg-[#23352f] text-[#dfeae8]" : "bg-[#f7faf8] text-[#536b64]"}`}>
+                    Buổi học Tiếng Nhật N4 - 19:00, Hôm nay • Phần ngữ pháp + từ vựng
+                  </div>
+                </div>
+              ) : null}
+
+              {selectedQuickAction === "Tạo Quiz AI" ? (
+                <div>
+                  <div className={`mb-2 text-[13px] font-semibold ${isNightMode ? "text-[#d9efe4]" : "text-[#1a5d45]"}`}>
+                    Quiz AI đang chuẩn bị
+                  </div>
+                  <div className={`rounded-xl px-3 py-2 text-[12px] ${isNightMode ? "bg-[#23352f] text-[#dfeae8]" : "bg-[#f7faf8] text-[#536b64]"}`}>
+                    Tạo bộ 8 câu hỏi theo mức N4 và theo tiến độ học của bạn.
+                  </div>
+                </div>
+              ) : null}
+            </div>
+          ) : null}
         </div>
 
         <aside className="w-[300px] shrink-0 space-y-4">
-          <div className="rounded-[22px] border border-[#e6ece8] bg-white p-4 shadow-[0_2px_0_rgba(0,0,0,0.02)]">
+          <div className={`rounded-[22px] border p-4 shadow-[0_2px_0_rgba(0,0,0,0.02)] ${isNightMode ? "border-[#2a3b38] bg-[#1d2a28]" : "border-[#e6ece8] bg-white"}`}>
             <div className="mb-3 flex items-center justify-between">
-              <h3 className="text-[16px] font-extrabold text-[#1b2b24]">Lịch hôm nay</h3>
-              <button className="text-[12px] font-semibold text-[#1a5d45]">Xem tất cả →</button>
+              <h3 className={`text-[16px] font-extrabold ${isNightMode ? "text-white" : "text-[#1b2b24]"}`}>Lịch hôm nay</h3>
+              <button
+                type="button"
+                onClick={() => {
+                  setCalendarMonthCursor(new Date(2026, 8, selectedCalendarDay));
+                  setSelectedCalendarEvent(0);
+                  setIsCalendarModalOpen(true);
+                  setShowAllCalendar(true);
+                }}
+                className={`text-[12px] font-semibold ${isNightMode ? "text-[#d9efe4]" : "text-[#1a5d45]"}`}
+              >
+                {showAllCalendar ? "Thu gọn →" : "Xem tất cả →"}
+              </button>
             </div>
 
-            <div className="rounded-xl bg-[#f4f6f5] p-2 text-center">
-              <div className="mb-3 text-[12px] font-medium uppercase tracking-[0.08em] text-[#6e7f79]">Tháng 9, 2026</div>
+            <div className={`rounded-xl p-2 text-center ${isNightMode ? "bg-[#23352f]" : "bg-[#f4f6f5]"}`}>
+              <div className={`mb-3 text-[12px] font-medium uppercase tracking-[0.08em] ${isNightMode ? "text-[#dfeae8]" : "text-[#6e7f79]"}`}>{monthLabel}</div>
               <div className="grid grid-cols-7 gap-1 text-[11px] font-semibold text-[#697d77]">
                 {['T2','T3','T4','T5','T6','T7','CN'].map((d) => <div key={d} className="py-1">{d}</div>)}
-                {Array.from({ length: 35 }, (_, i) => (
-                  <div key={i} className={`flex h-7 items-center justify-center rounded-md ${i === 16 ? "bg-[#1a5d45] text-white" : i === 7 || i === 12 || i === 20 ? "bg-[#e4efe6] text-[#1d2d29]" : "text-[#616d69]"}`}>
-                    {i + 1 <= 30 ? i + 1 : ""}
-                  </div>
-                ))}
+                {monthGridDays.map((item, index) => {
+                  const dateNumber = item.dayNumber;
+                  const hasEvent = Boolean(calendarEvents[item.key]);
+                  const isSelected = item.inCurrentMonth && dateNumber === selectedCalendarDay && item.date.getMonth() === calendarMonthCursor.getMonth() && item.date.getFullYear() === calendarMonthCursor.getFullYear();
+
+                  return (
+                    <button
+                      key={`mini-${index}`}
+                      type="button"
+                      onClick={() => {
+                        setSelectedCalendarDay(dateNumber);
+                        setSelectedCalendarEvent(0);
+                        if (!item.inCurrentMonth) {
+                          setCalendarMonthCursor(new Date(item.date.getFullYear(), item.date.getMonth(), 1));
+                        }
+                      }}
+                      className={`flex h-7 items-center justify-center rounded-md text-[11px] ${
+                        item.inCurrentMonth
+                          ? isSelected
+                            ? "bg-[#1a5d45] text-white"
+                            : hasEvent
+                              ? isNightMode
+                                ? "bg-[#2b4a43] text-[#eafff3]"
+                                : "bg-[#e4efe6] text-[#1d2d29]"
+                              : isNightMode
+                                ? "text-[#dfeae8]"
+                                : "text-[#616d69]"
+                          : "opacity-30"
+                      }`}
+                    >
+                      {item.inCurrentMonth ? dateNumber : ""}
+                    </button>
+                  );
+                })}
               </div>
             </div>
+
+            {showAllCalendar ? (
+              <div className={`mt-3 rounded-xl p-3 ${isNightMode ? "bg-[#23352f]" : "bg-[#f7faf8]"}`}>
+                <div className={`mb-2 text-[12px] font-semibold ${isNightMode ? "text-[#d9efe4]" : "text-[#1a5d45]"}`}>
+                  Sự kiện ngày {selectedCalendarDay}
+                </div>
+                <div className="space-y-2">
+                  {(currentDayEvents.length ? currentDayEvents : [{ title: "Không có lịch học nào", time: "-", type: "Trống", note: "Không có sự kiện", tone: "bg-[#edf2ef] text-[#526964]" }]).map((event, index) => (
+                    <button
+                      key={`${selectedCalendarDay}-${event.title}-${index}`}
+                      type="button"
+                      onClick={() => {
+                        setSelectedCalendarEvent(index);
+                        setIsCalendarModalOpen(true);
+                      }}
+                      className={`w-full rounded-lg px-2 py-1.5 text-left text-[11px] ${event.tone} ${isNightMode ? "opacity-95" : ""}`}
+                    >
+                      {event.title} · {event.time}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ) : null}
           </div>
 
-          <div className="rounded-[22px] border border-[#e6ece8] bg-white p-4 shadow-[0_2px_0_rgba(0,0,0,0.02)]">
-            <div className="mb-3 flex items-center justify-between">
-              <h3 className="text-[16px] font-extrabold text-[#1b2b24]">Công việc sắp tới</h3>
-              <button className="text-[12px] font-semibold text-[#1a5d45]">Xem tất cả →</button>
-            </div>
-            <div className="space-y-3">
-              {[
-                { title: "Ôn ngữ pháp tiếng Nhật", date: "Hôm nay · 19:00", tag: "Cao" },
-                { title: "Bài tập lập trình mạng", date: "20/09 · 23:59", tag: "Cao" },
-                { title: "Bài tập AI", date: "22/09 · 18:00", tag: "TB" },
-              ].map((item) => (
-                <div key={item.title} className="flex items-center justify-between rounded-xl bg-[#f7faf8] p-3">
-                  <div className="min-w-0 flex-1">
-                    <div className="truncate text-[13px] font-semibold text-[#1b2b24]">{item.title}</div>
-                    <div className="mt-1 text-[11px] text-[#62776f]">{item.date}</div>
+<div className={`rounded-[22px] border p-4 shadow-[0_2px_0_rgba(0,0,0,0.02)] ${isNightMode ? "border-[#2a3b38] bg-[#1d2a28]" : "border-[#e6ece8] bg-white"}`}>
+              <div className="mb-3 flex items-center justify-between">
+                <h3 className={`text-[16px] font-extrabold ${isNightMode ? "text-white" : "text-[#1b2b24]"}`}>Công việc sắp tới</h3>
+                <button
+                  type="button"
+                  onClick={() => setShowAllTasks((value) => !value)}
+                  className={`text-[12px] font-semibold ${isNightMode ? "text-[#d9efe4]" : "text-[#1a5d45]"}`}
+                >
+                  {showAllTasks ? "Thu gọn →" : "Xem tất cả →"}
+                </button>
+              </div>
+              <div className="space-y-3">
+                {visibleTasks.length > 0 ? (
+                  visibleTasks.map((item) => (
+                    <button
+                      key={item.title}
+                      type="button"
+                      onClick={() => toggleTask(item.title)}
+                      className={`flex w-full items-center justify-between rounded-xl p-3 text-left transition hover:bg-[#eef5f1] ${isNightMode ? "bg-[#23352f]" : "bg-[#f7faf8]"}`}
+                      aria-pressed={item.done}
+                    >
+                      <div className="min-w-0 flex-1">
+                        <div className={`truncate text-[13px] font-semibold ${item.done ? "text-[#758a83] line-through" : isNightMode ? "text-white" : "text-[#1b2b24]"}`}>
+                          {item.title}
+                        </div>
+                        <div className={`mt-1 text-[11px] ${item.done ? "text-[#8aa19b]" : isNightMode ? "text-[#d7e4e1]" : "text-[#62776f]"}`}>{item.date}</div>
+                      </div>
+                      <span className={`whitespace-nowrap rounded-full px-2 py-1 text-[10px] font-bold ${item.tag === "Cao" ? "bg-[#f8e1e1] text-[#b54653]" : "bg-[#e7ebff] text-[#4f68c9]"}`}>
+                        {item.tag}
+                      </span>
+                    </button>
+                  ))
+                ) : (
+                  <div className={`rounded-xl p-3 text-[12px] ${isNightMode ? "bg-[#23352f] text-[#d7e4e1]" : "bg-[#f7faf8] text-[#62776f]"}`}>
+                    Không tìm thấy công việc phù hợp.
                   </div>
-                  <span className={`whitespace-nowrap rounded-full px-2 py-1 text-[10px] font-bold ${item.tag === "Cao" ? "bg-[#f8e1e1] text-[#b54653]" : "bg-[#e7ebff] text-[#4f68c9]"}`}>
-                    {item.tag}
-                  </span>
-                </div>
-              ))}
+                )}
+              </div>
+              <div className={`mt-3 text-[11px] font-medium ${isNightMode ? "text-[#dfeae8]" : "text-[#617870]"}`}>
+                Đã hoàn thành {completedTasks}/{tasks.length} công việc
             </div>
           </div>
 
           <div className="rounded-[22px] bg-[#0f5e44] p-4 text-white shadow-[0_18px_32px_rgba(15,94,68,0.22)]">
             <div className="mb-3 flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.08em] text-[#d5efe1]">
-              <Sparkles size={12} />
+              <span className="inline-flex h-3.5 w-3.5 items-center justify-center rounded-full bg-white/20">✦</span>
               AIOSTUDY AI
             </div>
             <h3 className="text-[22px] font-extrabold leading-[1.2] text-white">Bạn còn 7 ngày để ôn thi Tiếng Nhật.</h3>
             <p className="mt-2 text-[12px] leading-5 text-[#d9efe4]">AI sẽ chia nhỏ mục tiêu của bạn thành các bước phù hợp để giữ nhịp học đều đặn.</p>
-            <button className="mt-4 inline-flex rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white backdrop-blur-sm">Tạo kế hoạch →</button>
+            <button
+              type="button"
+              onClick={() => setSelectedQuickAction("Bắt đầu Focus")}
+              className="mt-4 inline-flex rounded-xl border border-white/20 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white backdrop-blur-sm"
+            >
+              Tạo kế hoạch →
+            </button>
             <div className="mt-5 rounded-xl border border-white/10 bg-white/5 p-3 text-[12px] text-[#dcf5e8]">
               Gợi ý hôm nay: Hãy hoàn thành bài 10 phút trước khi bắt đầu Focus Mode.
             </div>
           </div>
         </aside>
       </div>
+
+      {isCalendarModalOpen ? (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#102017]/40 p-4 backdrop-blur-[2px]">
+          <div className="w-full max-w-[860px] rounded-[28px] border border-[#dfeae5] bg-white p-4 shadow-[0_24px_60px_rgba(14,32,25,0.2)]">
+            <div className="mb-4 flex items-center justify-between">
+              <div>
+                <div className="text-[12px] font-bold uppercase tracking-[0.08em] text-[#5d736c]">Lịch học</div>
+                <h3 className="text-[22px] font-extrabold text-[#1b2b24]">Chọn ngày và xem sự kiện</h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsCalendarModalOpen(false)}
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-[#eff4f1] text-[#405b54]"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="grid gap-4 lg:grid-cols-[1.3fr_0.9fr]">
+              <div className="rounded-[22px] border border-[#dfeae5] bg-[#f9fbfa] p-3">
+                <div className="mb-3 flex items-center justify-between">
+                  <div className="text-[14px] font-bold text-[#233d35]">{monthLabel}</div>
+                  <div className="flex gap-2 text-[#547065]">
+                    <button
+                      type="button"
+                      onClick={() => setCalendarMonthCursor((prev) => new Date(prev.getFullYear(), prev.getMonth() - 1, 1))}
+                      className="rounded-lg bg-white px-2 py-1 text-[12px] font-semibold"
+                    >
+                      ←
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setCalendarMonthCursor((prev) => new Date(prev.getFullYear(), prev.getMonth() + 1, 1))}
+                      className="rounded-lg bg-white px-2 py-1 text-[12px] font-semibold"
+                    >
+                      →
+                    </button>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-7 gap-2 text-center text-[11px] font-bold text-[#62746e]">
+                  {['T2','T3','T4','T5','T6','T7','CN'].map((day) => (
+                    <div key={day} className="py-2">{day}</div>
+                  ))}
+                </div>
+
+                <div className="grid grid-cols-7 gap-2">
+                  {monthGridDays.map((cell, index) => {
+                    const key = cell.key;
+                    const hasEvent = Boolean(calendarEvents[key]);
+                    const isSelected = cell.inCurrentMonth && cell.dayNumber === selectedCalendarDay && cell.date.getMonth() === calendarMonthCursor.getMonth() && cell.date.getFullYear() === calendarMonthCursor.getFullYear();
+
+                    return (
+                      <button
+                        key={`calendar-${index}`}
+                        type="button"
+                        onClick={() => {
+                          setSelectedCalendarDay(cell.dayNumber);
+                          setSelectedCalendarEvent(0);
+                          if (!cell.inCurrentMonth) {
+                            setCalendarMonthCursor(new Date(cell.date.getFullYear(), cell.date.getMonth(), 1));
+                          }
+                        }}
+                        className={`relative flex h-[78px] flex-col items-center justify-start rounded-[14px] border p-2 text-[11px] ${
+                          cell.inCurrentMonth
+                            ? isSelected
+                              ? "border-[#1a5d45] bg-[#dfeee7] text-[#1b2b24]"
+                              : hasEvent
+                                ? "border-[#dfeae5] bg-white text-[#1b2b24]"
+                                : "border-[#edf1ef] bg-[#fcfdfc] text-[#667c75]"
+                            : "invisible"
+                        }`}
+                      >
+                        <span className="font-bold">{cell.inCurrentMonth ? cell.dayNumber : ""}</span>
+                        {hasEvent && cell.inCurrentMonth ? <span className="mt-2 h-2 w-2 rounded-full bg-[#1a5d45]" /> : null}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="rounded-[22px] border border-[#dfeae5] bg-[#f9fbfa] p-4">
+                <div className="mb-3 text-[14px] font-bold text-[#233d35]">Sự kiện ngày {selectedCalendarDay}</div>
+
+                <div className="space-y-3">
+                  {(currentDayEvents.length ? currentDayEvents : [{ title: "Không có sự kiện", time: "-", type: "Trống", note: "Ngày này còn trống", tone: "bg-[#edf2ef] text-[#526964]" }]).map((event, index) => (
+                    <button
+                      key={`${selectedCalendarDay}-${event.title}-${index}`}
+                      type="button"
+                      onClick={() => setSelectedCalendarEvent(index)}
+                      className={`w-full rounded-[14px] border p-3 text-left ${selectedCalendarEvent === index ? "border-[#1a5d45] bg-[#eef7f1]" : "border-[#e7efec] bg-white"}`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="min-w-0 flex-1">
+                          <div className="text-[13px] font-bold text-[#1b2b24]">{event.title}</div>
+                          <div className="mt-1 text-[11px] text-[#5d736c]">{event.time} • {event.type}</div>
+                        </div>
+                        <span className={`rounded-full px-2 py-1 text-[10px] font-bold ${event.tone}`}>{event.type}</span>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+
+                {activeCalendarEvent ? (
+                  <div className="mt-4 rounded-[16px] border border-[#dfeae5] bg-white p-3">
+                    <div className={`inline-flex rounded-full px-2 py-1 text-[10px] font-bold ${activeCalendarEvent.tone}`}>
+                      {activeCalendarEvent.type}
+                    </div>
+                    <h4 className="mt-3 text-[18px] font-extrabold text-[#1b2b24]">{activeCalendarEvent.title}</h4>
+                    <div className="mt-1 text-[12px] text-[#5d736c]">{activeCalendarEvent.time}</div>
+                    <p className="mt-3 text-[12px] leading-5 text-[#516865]">{activeCalendarEvent.note}</p>
+                  </div>
+                ) : null}
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }
