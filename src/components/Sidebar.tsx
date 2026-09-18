@@ -66,11 +66,16 @@ export default function Sidebar() {
         })}
       </nav>
 
-      <div className="mt-auto rounded-[18px] border border-[#dfe7e1] bg-[#ebf5ee] p-4">
-        <div className="mb-2 text-[12px] font-semibold uppercase tracking-[0.08em] text-[#1f6a4d]">Mục tiêu</div>
-        <div className="text-[15px] font-bold leading-snug text-[#1a2c26]">Học để tiến xa hơn.</div>
-        <div className="mt-2 text-[12px] text-[#53655f]">Bạn đã giữ chuỗi 7 ngày</div>
-        <button className="mt-3 w-full rounded-xl bg-[#1d6f52] px-3 py-2 text-sm font-semibold text-white shadow-sm">Tiếp tục →</button>
+      <div className="mt-auto rounded-[18px] border border-[#dfe7e1] bg-[#f7faf8] p-3">
+        <div className="flex items-center justify-between gap-2">
+          <div>
+            <div className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#5d6f68]">Tài khoản</div>
+            <div className="mt-1 text-[14px] font-bold text-[#1f2d29]">Đạt</div>
+          </div>
+          <button className="rounded-xl border border-[#dfe7e1] bg-white px-3 py-2 text-[12px] font-semibold text-[#1d2d29] shadow-sm transition hover:bg-[#eef4ef]">
+            Logout
+          </button>
+        </div>
       </div>
     </aside>
   );
