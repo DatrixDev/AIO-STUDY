@@ -1,0 +1,28 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #218C5B;
+  --color-brand-dark: #116149;
+  --color-mint: #E9F8F0;
+  --color-pale-blue: #EDF7FF;
+  --color-pale-lavender: #F1F0FF;
+  --color-pale-peach: #FFF2E7;
+  --color-pale-pink: #FFF0F3;
+  --color-bg: #F7FAF8;
+  --color-card: #FFFFFF;
+  --color-text-main: #1B2B24;
+  --color-text-sub: #6B7C73;
+  --color-border: #E4ECE7;
+  --color-success: #22A66F;
+  --color-warning: #F2A73B;
+  --color-danger: #EF6B73;
+  --font-sans: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { background: #F7FAF8; color: #1B2B24; font-family: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; line-height: 1.5; }
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #D3DCD5; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #B5C5B9; }
