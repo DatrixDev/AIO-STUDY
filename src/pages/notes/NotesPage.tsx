@@ -123,8 +123,8 @@ export default function NotesPage() {
               icon={Search}
               value="Tìm kiếm ghi chú..."
               readOnly
-              containerClassName="rounded-xl border-[#e3e8e4] bg-white"
-              inputClassName="text-[13px] text-[#6a7d78]"
+              containerClassName="rounded-[999px] border-[#e3e8e4] bg-[#f8faf8]"
+              inputClassName="text-[15px] text-[#6a7d78]"
             />
           </div>
 

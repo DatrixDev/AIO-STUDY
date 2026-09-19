@@ -22,6 +22,27 @@ select {
   font: inherit;
 }
 
+button,
+a[href],
+[role='button'],
+summary,
+label,
+input[type='checkbox'],
+input[type='radio'],
+[tabindex]:not([tabindex='-1']),
+.clickable,
+[data-clickable='true'] {
+  cursor: pointer;
+}
+
+button:disabled,
+input:disabled,
+select:disabled,
+[aria-disabled='true'],
+.disabled {
+  cursor: not-allowed;
+}
+
 img {
   max-width: 100%;
   display: block;

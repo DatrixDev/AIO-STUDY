@@ -109,19 +109,19 @@ export default function DashboardPage() {
     >
       <div className="flex gap-5">
         <div className="min-w-0 flex-1">
-          <header className="mb-4 flex items-center justify-between rounded-[18px] border border-[#e7ece8] bg-[#f8faf8] px-4 py-3 shadow-[0_1px_0_rgba(0,0,0,0.02)]">
-            <div className="w-full max-w-[520px]">
+          <header className="mb-4 flex w-full items-center gap-3 rounded-[22px] border border-[#e7ece8] bg-[#f8faf8] px-3 py-2.5 shadow-[0_1px_0_rgba(0,0,0,0.02)]">
+            <div className="min-w-0 flex-1">
               <SearchBar
                 icon={Search}
                 value={searchTerm}
                 onChange={(event) => setSearchTerm(event.target.value)}
                 placeholder={searchPlaceholder}
-                containerClassName="rounded-[12px]"
-                inputClassName="py-2.5 pr-3 focus:ring-2 focus:ring-[#dfeee7]"
+                containerClassName="w-full rounded-[999px] border-[#dfeae5] bg-[#f8faf8]"
+                inputClassName="py-2.5 pr-3 text-[15px] focus:ring-0"
               />
             </div>
 
-            <div className="ml-4 flex items-center gap-3">
+            <div className="flex shrink-0 items-center gap-2.5">
               {headerActions.map(({ icon: Icon, label }) => (
                 <MessengerActionButton
                   key={label}

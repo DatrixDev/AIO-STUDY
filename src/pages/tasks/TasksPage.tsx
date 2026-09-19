@@ -154,17 +154,19 @@ export default function TasksPage() {
       <div className="mx-auto">
         <div className="grid gap-5 xl:grid-cols-[minmax(0,1.75fr)_330px]">
           <div className="space-y-5">
-            <header className="flex items-center justify-between gap-4 rounded-[18px] border border-[#dfeae5] bg-[#f7faf7] px-4 py-3 shadow-[0_1px_0_rgba(0,0,0,0.02)]">
-              <div className="relative w-full max-w-[460px]">
-                <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#7b8a82]" size={16} />
-                <input
-                  type="text"
-                  placeholder="Tìm công việc..."
-                  className="w-full rounded-xl border border-[#e3ece6] bg-white py-2.5 pl-9 pr-3 text-[13px] text-[#1f2d28] placeholder:text-[#7d8d86] outline-none focus:border-[#1f7a4f]"
-                />
+            <header className="flex w-full items-center gap-3 rounded-[22px] border border-[#dfeae5] bg-[#f7faf7] px-3 py-2.5 shadow-[0_1px_0_rgba(0,0,0,0.02)]">
+              <div className="min-w-0 flex-1">
+                <div className="relative w-full">
+                  <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[#7b8a82]" size={16} />
+                  <input
+                    type="text"
+                    placeholder="Tìm công việc..."
+                    className="w-full rounded-[999px] border border-[#e3ece6] bg-white py-2.5 pl-9 pr-3 text-[15px] text-[#1f2d28] placeholder:text-[#7d8d86] outline-none focus:border-[#1f7a4f]"
+                  />
+                </div>
               </div>
 
-              <div className="flex items-center gap-3">
+              <div className="flex shrink-0 items-center gap-2.5">
                 <button className="flex h-9 w-9 items-center justify-center rounded-full border border-[#e2e9e4] bg-white text-[#4d5e59] hover:bg-[#edf6ef]" aria-label="Thông báo">
                   <Bell size={16} />
                 </button>
