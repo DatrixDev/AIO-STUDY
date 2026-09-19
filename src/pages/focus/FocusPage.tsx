@@ -6,6 +6,7 @@ import {
   Settings2,
   Volume2,
 } from "../../assets/icons";
+import PageShell from "../../components/common/PageShell";
 
 const nextTasks = [
   "Luyện nghe nhạc",
@@ -17,9 +18,9 @@ const focusSounds = ["Mưa nhẹ", "Quán cà phê", "Không âm thanh"];
 
 export default function FocusPage() {
   return (
-    <div className="min-h-screen bg-[#f3f5f2] px-4 py-5 text-[#1f2a26]">
-      <div className="mx-auto flex max-w-[1200px] gap-6">
-        <section className="flex-1 rounded-[18px] bg-[#f5f6f4] p-5">
+    <PageShell maxWidth="1280px" className="bg-[#f5f7f5]">
+      <div className="flex gap-4">
+        <section className="flex-1 rounded-[18px] border border-[#e7ece8] bg-[#f8faf8] p-4 shadow-[0_1px_0_rgba(0,0,0,0.02)]">
           <div className="mb-4 flex items-start justify-between">
             <div>
               <h1 className="text-[18px] font-black tracking-[-0.04em] text-[#1d2b27] sm:text-[22px]">
@@ -157,6 +158,6 @@ export default function FocusPage() {
           </div>
         </aside>
       </div>
-    </div>
+    </PageShell>
   );
 }

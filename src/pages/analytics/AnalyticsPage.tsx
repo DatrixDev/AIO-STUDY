@@ -1,3 +1,5 @@
+import PageShell from "../../components/common/PageShell";
+
 const weeklyChart = [2, 3, 2.5, 4.2, 3.8, 5.1, 4.3];
 
 const subjectBreakdown = [
@@ -49,9 +51,9 @@ function AnalyticsPage() {
   const areaPath = `${chartPath} L 290 120 L 18 120 Z`;
 
   return (
-    <div className="min-h-screen bg-[#edf1ee] p-4 text-[#1b2b24]">
-      <div className="mx-auto max-w-[1280px] rounded-[22px] border-[3px] border-[#2aa0d8] bg-[#f5f7f5] p-4 shadow-[0_14px_30px_rgba(22,64,49,0.04)]">
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+    <PageShell maxWidth="1280px" className="bg-[#f5f7f5]">
+      <div className="mx-auto">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-[18px] border border-[#e7ece8] bg-[#f8faf8] px-3 py-2.5 shadow-[0_1px_0_rgba(0,0,0,0.02)]">
           <div>
             <h1 className="text-[20px] font-black tracking-[-0.04em] text-[#1b2b24]">Phân tích học tập</h1>
             <p className="mt-1 text-[13px] text-[#5d6d67]">Theo dõi thời gian học, tiến độ và các điểm cần cải thiện.</p>
@@ -239,7 +241,7 @@ function AnalyticsPage() {
           </div>
         </div>
       </div>
-    </div>
+    </PageShell>
   );
 }
 

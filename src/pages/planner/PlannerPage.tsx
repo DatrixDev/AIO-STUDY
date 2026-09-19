@@ -1,4 +1,5 @@
 import { Check, ChevronRight, Sparkles, TimerReset } from "../../assets/icons";
+import PageShell from "../../components/common/PageShell";
 
 const planRows = [
   {
@@ -82,9 +83,8 @@ const planRows = [
 
 export default function PlannerPage() {
   return (
-    <div className="min-h-screen bg-[#edf1ee] p-4 text-[#1b2b24]">
-      <div className="mx-auto max-w-[1280px] rounded-[22px] border border-[#dfe9e2] bg-[#f4f6f4] p-4 shadow-[0_12px_30px_rgba(30,76,61,0.03)]">
-        <div className="mb-3 flex items-center justify-between gap-4">
+    <PageShell maxWidth="1280px" className="bg-[#f5f7f5]">
+        <div className="mb-3 flex items-center justify-between gap-4 rounded-[18px] border border-[#e7ece8] bg-[#f8faf8] px-3 py-2.5 shadow-[0_1px_0_rgba(0,0,0,0.02)]">
           <div className="flex items-center gap-3">
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#dff4e9] text-[#1e7a4d]">
               <Sparkles size={18} />
@@ -222,7 +222,6 @@ export default function PlannerPage() {
             </button>
           </aside>
         </div>
-      </div>
-    </div>
+    </PageShell>
   );
 }

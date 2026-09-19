@@ -1,4 +1,5 @@
 import { ChevronLeft, ChevronRight } from "../../assets/icons";
+import PageShell from "../../components/common/PageShell";
 
 const optionState = [
   { label: "Mong muốn hoặc nhu cầu bản thân", active: true },
@@ -34,8 +35,8 @@ const recentResults = [
 
 export default function QuizPage() {
   return (
-    <div className="min-h-screen bg-[#f4f6f3] px-4 py-4 text-[#1d2b27]">
-      <div className="mx-auto max-w-[1380px]">
+    <PageShell maxWidth="1280px" className="bg-[#f5f7f5]">
+      <div className="mx-auto">
         <div className="mb-5 flex items-center justify-between">
           <div>
             <h1 className="text-[18px] font-black tracking-[-0.04em] text-[#1d2b27] sm:text-[22px]">Quiz AI</h1>
@@ -214,6 +215,6 @@ export default function QuizPage() {
           </div>
         </div>
       </div>
-    </div>
+    </PageShell>
   );
 }

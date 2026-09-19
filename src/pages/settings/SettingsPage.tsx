@@ -1,3 +1,5 @@
+import PageShell from "../../components/common/PageShell";
+
 const navItems = [
   "Hồ sơ",
   "Thông báo",
@@ -60,9 +62,9 @@ function Toggle({ enabled }: { enabled: boolean }) {
 
 export default function SettingsPage() {
   return (
-    <div className="min-h-screen bg-[#edf1ee] p-4 text-[#1b2b24]">
-      <div className="mx-auto max-w-[1240px] rounded-[22px] border-[3px] border-[#1d9bde] bg-[#f5f7f5] p-4 shadow-[0_10px_30px_rgba(17,59,46,0.04)]">
-        <div className="mb-5 flex items-center justify-between gap-3">
+    <PageShell maxWidth="1280px" className="bg-[#f5f7f5]">
+      <div className="mx-auto">
+        <div className="mb-4 flex items-center justify-between gap-3 rounded-[18px] border border-[#e7ece8] bg-[#f8faf8] px-3 py-2.5 shadow-[0_1px_0_rgba(0,0,0,0.02)]">
           <div>
             <h1 className="text-[22px] font-black tracking-[-0.04em] text-[#1b2b24]">Cài đặt</h1>
             <p className="mt-1 text-[13px] text-[#61716d]">Tùy chỉnh StudyFlow theo cách học của bạn.</p>
@@ -70,7 +72,7 @@ export default function SettingsPage() {
         </div>
 
         <div className="grid gap-5 xl:grid-cols-[240px_minmax(0,1fr)]">
-          <aside className="rounded-[18px] border border-[#dfeae4] bg-[#f7faf8] p-3">
+          <aside className="rounded-[18px] border border-[#dfeae4] bg-[#f8faf8] p-3 shadow-[0_1px_0_rgba(0,0,0,0.02)]">
             <nav className="space-y-1">
               {navItems.map((item, index) => (
                 <button
@@ -217,6 +219,6 @@ export default function SettingsPage() {
           </main>
         </div>
       </div>
-    </div>
+    </PageShell>
   );
 }

@@ -12,6 +12,7 @@ import {
   Target,
   Users,
 } from "lucide-react";
+import PageShell from "../../components/common/PageShell";
 
 type Priority = "Cao" | "Trung bình" | "Thấp";
 
@@ -149,8 +150,8 @@ export default function TasksPage() {
   );
 
   return (
-    <div className="min-h-screen bg-[#eef3ef] text-[#1f2d28]">
-      <div className="mx-auto max-w-[1600px] px-4 py-5 lg:px-6">
+    <PageShell maxWidth="1280px" className="border-[#dfeae5] bg-[#f7faf8] text-[#1f2d28]">
+      <div className="mx-auto">
         <div className="grid gap-5 xl:grid-cols-[minmax(0,1.75fr)_330px]">
           <div className="space-y-5">
             <header className="flex items-center justify-between gap-4 rounded-[18px] border border-[#dfeae5] bg-[#f7faf7] px-4 py-3 shadow-[0_1px_0_rgba(0,0,0,0.02)]">
@@ -399,6 +400,6 @@ export default function TasksPage() {
           </aside>
         </div>
       </div>
-    </div>
+    </PageShell>
   );
 }

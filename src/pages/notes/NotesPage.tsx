@@ -13,6 +13,8 @@ import {
   Type,
   Wand2,
 } from "../../assets/icons";
+import PageShell from "../../components/common/PageShell";
+import SearchBar from "../../components/common/SearchBar";
 
 const folders = [
   "Tất cả ghi chú",
@@ -79,9 +81,9 @@ const toolbar = [
 
 export default function NotesPage() {
   return (
-    <div className="min-h-screen bg-[#f4f6f3] px-4 py-4 text-[#1d2b27]">
-      <div className="mx-auto flex max-w-[1500px] gap-4">
-        <aside className="w-[280px] rounded-[18px] border border-[#e1e8e3] bg-[#f8faf8] p-4 shadow-[0_1px_0_rgba(0,0,0,0.02)]">
+    <PageShell maxWidth="1280px" className="bg-[#f5f7f5]">
+      <div className="flex gap-4">
+        <aside className="w-[300px] rounded-[18px] border border-[#e1e8e3] bg-[#f8faf8] p-4 shadow-[0_1px_0_rgba(0,0,0,0.02)]">
           <div className="mb-4 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#1b5d45] text-[13px] font-bold text-white">S</span>
@@ -115,13 +117,14 @@ export default function NotesPage() {
           </div>
         </aside>
 
-        <section className="w-[420px] rounded-[18px] border border-[#e1e8e3] bg-[#f8faf8] p-3 shadow-[0_1px_0_rgba(0,0,0,0.02)]">
-          <div className="mb-3 flex items-center gap-2 rounded-xl border border-[#e3e8e4] bg-white px-3 py-2.5">
-            <Search size={15} className="text-[#667b74]" />
-            <input
+        <section className="w-[460px] rounded-[18px] border border-[#e1e8e3] bg-[#f8faf8] p-3 shadow-[0_1px_0_rgba(0,0,0,0.02)]">
+          <div className="mb-3">
+            <SearchBar
+              icon={Search}
               value="Tìm kiếm ghi chú..."
               readOnly
-              className="w-full border-none bg-transparent text-[13px] text-[#6a7d78] outline-none"
+              containerClassName="rounded-xl border-[#e3e8e4] bg-white"
+              inputClassName="text-[13px] text-[#6a7d78]"
             />
           </div>
 
@@ -286,6 +289,6 @@ export default function NotesPage() {
           </div>
         </aside>
       </div>
-    </div>
+    </PageShell>
   );
 }

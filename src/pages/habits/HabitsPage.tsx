@@ -1,4 +1,5 @@
 import { Check, Clock, Sparkles, Target, Zap } from "../../assets/icons";
+import PageShell from "../../components/common/PageShell";
 
 const summary = [
   { title: "Chuỗi dài nhất", value: "14 ngày", tone: "bg-[#edf7ef]" },
@@ -35,8 +36,8 @@ const habitCards = [
 
 export default function HabitsPage() {
   return (
-    <div className="min-h-screen bg-[#f4f6f3] px-4 py-4 text-[#1d2b27]">
-      <div className="mx-auto max-w-[1380px] rounded-[18px] border-[3px] border-[#1a8c5e] bg-[#f5f7f5] p-4 shadow-[0_1px_0_rgba(0,0,0,0.02)]">
+    <PageShell maxWidth="1280px" className="border-[#1a8c5e] bg-[#f5f7f5]">
+      <div className="mx-auto rounded-[18px] border-[3px] border-[#1a8c5e] bg-[#f5f7f5] p-4 shadow-[0_1px_0_rgba(0,0,0,0.02)]">
         <div className="mb-4 flex items-center justify-between">
           <div>
             <h1 className="text-[18px] font-black tracking-[-0.04em] text-[#1d2b27] sm:text-[20px]">Thói quen</h1>
@@ -181,6 +182,6 @@ export default function HabitsPage() {
           </div>
         </div>
       </div>
-    </div>
+    </PageShell>
   );
 }

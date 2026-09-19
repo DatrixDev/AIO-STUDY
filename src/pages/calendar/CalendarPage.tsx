@@ -11,6 +11,9 @@ import {
   X,
 } from "../../assets/icons";
 import { useState } from "react";
+import MessengerActionButton from "../../components/common/MessengerActionButton";
+import PageShell from "../../components/common/PageShell";
+import SearchBar from "../../components/common/SearchBar";
 
 const filters = ["Tất cả", "Lịch học", "Deadline", "Thi cử", "Nhóm học"];
 
@@ -70,34 +73,26 @@ export default function CalendarPage() {
   const closeModal = () => setIsModalOpen(false);
 
   return (
-    <div className="min-h-screen bg-[#f2f6f3] px-6 py-5 text-[#1b2b24]">
-      <div className="mx-auto max-w-[1310px]">
-        <div className="mb-5 text-[12px] font-medium text-[#7a8c85]">StudyFlow — Lịch học</div>
-
-        <div className="rounded-[18px] border-[2px] border-[#2f8b64] bg-[#f5faf7] p-3 shadow-[0_0_0_1px_rgba(47,139,100,0.08)]">
+    <PageShell maxWidth="1280px" className="bg-[#f5f7f5]">
+      <div className="mx-auto">
+        <div className="mb-4 rounded-[18px] border border-[#e7ece8] bg-[#f8faf8] px-3 py-2.5 shadow-[0_1px_0_rgba(0,0,0,0.02)]">
           <div className="flex items-center gap-4">
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#1f7a4f] text-white shadow-sm">
               <CalendarDays size={18} />
             </div>
 
-            <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-[#7a8c85]" size={16} />
-              <input
-                type="text"
+            <div className="flex-1">
+              <SearchBar
+                icon={Search}
                 placeholder="Tìm kiếm lịch học, deadline..."
-                className="w-full rounded-xl border border-[#d8e3dc] bg-white py-2.5 pl-9 pr-3 text-sm text-[#1b2b24] placeholder:text-[#7a8c85] outline-none focus:border-[#2f8b64]"
+                containerClassName="rounded-xl border-[#d8e3dc]"
+                inputClassName="text-sm focus:border-[#2f8b64]"
               />
             </div>
 
             <div className="flex items-center gap-2">
-              {[Bell, MessageSquareText, Moon].map((Icon, index) => (
-                <button
-                  key={index}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-[#dfeae5] bg-white text-[#4a615a] hover:bg-[#edf7ef]"
-                  aria-label="Action icon"
-                >
-                  <Icon size={16} />
-                </button>
+              {[Bell, MessageSquareText, Moon].map((Icon) => (
+                <MessengerActionButton key={Icon.toString()} icon={Icon} label="action" />
               ))}
               <button className="ml-1 flex items-center gap-2 rounded-full border border-[#dfeae5] bg-white px-2 py-1.5 text-sm font-semibold">
                 <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#1f7a4f] text-xs text-white">Đ</span>
@@ -107,7 +102,7 @@ export default function CalendarPage() {
           </div>
         </div>
 
-        <div className="mt-6 rounded-[26px] bg-[#f3f5f3] p-5 shadow-[0_10px_30px_rgba(0,0,0,0.02)]">
+        <div className="mt-4 rounded-[26px] border border-[#e7ece8] bg-[#f8faf8] p-4 shadow-[0_1px_0_rgba(0,0,0,0.02)]">
           <div className="mb-5 flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
             <div>
               <h1 className="text-[22px] font-extrabold tracking-[-0.04em] text-[#1b2b24]">Lịch học</h1>
@@ -332,6 +327,6 @@ export default function CalendarPage() {
           </div>
         </div>
       )}
-    </div>
+    </PageShell>
   );
 }
