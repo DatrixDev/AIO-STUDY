@@ -19,7 +19,7 @@ function App() {
     <div className="min-h-screen bg-[#f3f7f4] text-[#1b2b24]">
       <Sidebar />
 
-      <main className="ml-[230px] min-h-screen px-3 py-3 lg:px-4">
+      <main className="min-h-screen px-3 py-3 pt-16 lg:ml-[230px] lg:px-4 lg:pt-3">
         <AnimatePresence mode="wait">
           <motion.div
             key={location.pathname}
